@@ -7,8 +7,6 @@ Project Python triển khai thuật toán **Soccer League Competition (SLC)** d�
 > *International Journal of Intelligence Science*, 4, 7–16.  
 > DOI: https://doi.org/10.4236/ijis.2014.41002
 
-Tài liệu này dành cho người mới bắt đầu, chưa biết thuật toán SLC.
-
 ---
 
 ## 1. Trước hết: chúng ta đang giải bài toán gì?
