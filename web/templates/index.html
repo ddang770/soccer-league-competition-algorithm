@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLC Lab — Soccer League Competition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">⚽</div><div><b>SLC <span>LAB</span></b><small>ALGORITHM PLAYGROUND</small></div></div>
+      <div class="side-label">ĐIỀU KHIỂN</div>
+      <label for="problem">Bài toán</label>
+      <select id="problem">
+        {% for p in problems %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+      </select>
+      <p class="hint" id="problem-description">{{ problems[0].description }}</p>
+      <label for="seasons">Số mùa giải tối đa</label>
+      <input id="seasons" type="number" min="1" max="10000" value="300">
+      <label for="teams">Số đội bóng</label>
+      <input id="teams" type="number" min="2" max="8" value="3">
+      <label for="seed">Random seed</label>
+      <input id="seed" type="number" value="42">
+      <button class="run-button" id="run-button"><span>▶</span> Chạy thuật toán</button>
+      <div class="side-note"><b>Gợi ý học thuật toán</b><p>Bắt đầu với bài toán 2 biến để dễ quan sát nghiệm và hiểu cách các đội cải thiện qua từng mùa.</p></div>
+      <div class="sidebar-foot">SLC · Moosavian &amp; Roodsari · 2014</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow">OPTIMIZATION / VISUAL SIMULATOR</div><h1>Soccer League <em>Competition</em></h1><p>Mô phỏng thuật toán tối ưu lấy cảm hứng từ một giải bóng đá.</p></div><div class="status-pill"><i></i><span id="status">SẴN SÀNG</span></div></header>
+
+      <section class="metrics-grid">
+        <article class="metric-card"><span>NGHIỆM TỐT NHẤT</span><strong id="best-cost">—</strong><small>Objective function F(x)</small></article>
+        <article class="metric-card"><span>MÙA GIẢI ĐÃ CHẠY</span><strong id="season-count">—</strong><small id="season-total">Chưa bắt đầu</small></article>
+        <article class="metric-card"><span>SỐ LẦN ĐÁNH GIÁ</span><strong id="eval-count">—</strong><small>Function evaluations</small></article>
+        <article class="metric-card"><span>TRẠNG THÁI</span><strong class="status-value" id="result-status">—</strong><small>Ngưỡng sai số 10⁻¹⁰</small></article>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-heading"><div><div class="eyebrow">CONVERGENCE</div><h2>Quá trình hội tụ</h2><p>Giá trị tốt nhất của hàm mục tiêu sau mỗi mùa giải (càng thấp càng tốt).</p></div><div class="legend"><i></i> Best objective</div></div>
+        <div class="chart-wrap"><canvas id="chart" height="230"></canvas><div class="chart-empty" id="chart-empty">Chạy thuật toán để xem đường hội tụ</div></div>
+        <div class="playback"><button id="replay-button" disabled>↻ Xem lại tiến trình</button><div class="progress-track"><div id="progress-bar"></div></div><span id="progress-label">0%</span></div>
+      </section>
+
+      <section class="section-heading"><div><div class="eyebrow">LEAGUE OVERVIEW</div><h2>Các đội trong giải đấu</h2><p>Mỗi đội có 11 cầu thủ chính và 11 cầu thủ dự bị.</p></div><span class="section-tag">TEAM POWER = TRUNG BÌNH PLAYER POWER</span></section>
+      <section class="teams-grid" id="teams-grid"><div class="empty-team">Các đội bóng sẽ xuất hiện sau khi chạy mô phỏng.</div></section>
+
+      <section class="bottom-grid">
+        <article class="panel solution-panel"><div class="eyebrow">BEST PLAYER / GLOBAL BEST</div><h2>Nghiệm tốt nhất (SSP)</h2><div id="solution" class="solution-values">Chưa có dữ liệu</div><div class="residual-title">VECTOR SAI SỐ</div><div id="residuals" class="residual-values">—</div></article>
+        <article class="panel operators-panel"><div class="eyebrow">FOUR OPERATORS</div><h2>Bốn toán tử của SLC</h2>
+          <div class="operator"><span class="op-icon imitation">↗</span><div><b>Imitation — Bắt chước</b><p>Đội thắng di chuyển cầu thủ chính theo SP và SSP.</p></div></div>
+          <div class="operator"><span class="op-icon provocation">✦</span><div><b>Provocation — Khiêu khích</b><p>Điều chỉnh cầu thủ dự bị yếu nhất của đội thắng.</p></div></div>
+          <div class="operator"><span class="op-icon mutation">⟳</span><div><b>Mutation — Đột biến</b><p>Thử vị trí ngẫu nhiên cho một số cầu thủ chính đội thua.</p></div></div>
+          <div class="operator"><span class="op-icon substitution">⇄</span><div><b>Substitution — Thay thế</b><p>Kết hợp vị trí của các cầu thủ dự bị đội thua.</p></div></div>
+        </article>
+      </section>
+      <footer>Educational visualization · Python + Flask · SLC implementation based on the 2014 paper</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

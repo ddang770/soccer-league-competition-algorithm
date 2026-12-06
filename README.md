@@ -565,3 +565,53 @@ https://doi.org/10.4236/ijis.2014.41002
 4. Team Power và xác suất thắng được tính ra sao.
 5. Bốn toán tử Imitation, Provocation, Mutation, Substitution hoạt động như thế nào.
 6. Vì sao cần chạy nhiều lần để đánh giá một thuật toán ngẫu nhiên.
+
+---
+
+## 16. Giao diện web trực quan (HTML/CSS/JavaScript)
+
+Project có thêm giao diện web để quan sát kết quả SLC thay vì chỉ chạy trong terminal. Giao diện sử dụng **Flask** làm cầu nối giữa Python và trình duyệt; thuật toán tối ưu vẫn được thực thi bởi `algorithms/slc.py`.
+
+### Chạy giao diện
+
+Cài đặt các thư viện (nếu chưa cài):
+
+```bash
+pip install -r requirements.txt
+```
+
+Khởi động web server:
+
+```bash
+python -m web.app
+```
+
+Mở trình duyệt tại:
+
+```text
+http://127.0.0.1:5000
+```
+
+### Các chức năng
+
+- Chọn một trong các bài toán mẫu: hệ 2 biến, Paper Case Study 2 hoặc Paper Case Study 3.
+- Thiết lập số mùa giải, số đội bóng và random seed.
+- Chạy thuật toán Python thật thông qua nút **Chạy thuật toán**.
+- Theo dõi giá trị objective tốt nhất, số mùa giải, số lần đánh giá hàm và trạng thái hội tụ.
+- Xem biểu đồ hội tụ theo mùa giải và phát lại tiến trình.
+- Xem thông tin từng đội: Team Power, Star Player (SP), cầu thủ chính và cầu thủ dự bị.
+- Xem nghiệm tốt nhất toàn giải (SSP) và vector sai số của hệ phương trình.
+
+### Cấu trúc phần giao diện
+
+```text
+web/
+├── app.py                 # Flask server và API gọi thuật toán SLC
+├── templates/
+│   └── index.html         # Cấu trúc trang web
+└── static/
+    ├── style.css          # Giao diện và responsive layout
+    └── app.js             # Gọi API, vẽ biểu đồ và hiển thị dữ liệu
+```
+
+> Lưu ý: biểu đồ tiến trình được phát lại từ lịch sử nghiệm mà Python trả về sau khi chạy xong. Đây là hoạt ảnh trực quan hóa lịch sử, chưa phải chế độ cập nhật từng trận đấu theo thời gian thực. Thông tin đội bóng được hiển thị là trạng thái cuối cùng sau khi thuật toán hoàn tất.
