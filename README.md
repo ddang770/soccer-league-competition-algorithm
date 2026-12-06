@@ -17,20 +17,20 @@ Hãy tưởng tượng bạn có một hệ gồm nhiều phương trình và c�
 
 Ví dụ:
 
-\[
+$$
 \begin{cases}
 x_1^2+x_2^2-1=0\\
 x_1-x_2=0
 \end{cases}
-\]
+$$
 
-Ta cần tìm hai số \(x_1\) và \(x_2\) thỏa mãn đồng thời cả hai phương trình.
+Ta cần tìm hai số $x_1$ và $x_2$ thỏa mãn đồng thời cả hai phương trình.
 
 Một nghiệm chính xác của ví dụ này là:
 
-\[
+$$
 x_1=x_2=\frac{1}{\sqrt{2}}
-\]
+$$
 
 Thay vào hai phương trình, kết quả đều bằng 0.
 
@@ -69,59 +69,59 @@ Thuật toán tổ chức các trận đấu. Sau mỗi trận, cầu thủ củ
 
 Đây là bước toán học quan trọng nhất.
 
-Giả sử cần giải hệ \(n\) phương trình:
+Giả sử cần giải hệ $n$ phương trình:
 
-\[
+$$
 \begin{cases}
 f_1(x_1,\ldots,x_n)=0\\
 f_2(x_1,\ldots,x_n)=0\\
 \vdots\\
 f_n(x_1,\ldots,x_n)=0
 \end{cases}
-\]
+$$
 
 Bài báo chuyển hệ phương trình thành bài toán tối thiểu hóa hàm:
 
-\[
+$$
 \boxed{F(x)=\sum_{i=1}^{n}f_i(x)^2}
-\]
+$$
 
 Trong đó:
 
-- \(x=(x_1,x_2,\ldots,x_n)\) là vector chứa các biến cần tìm.
-- \(f_i(x)\) là vế trái của phương trình thứ \(i\).
+- $x=(x_1,x_2,\ldots,x_n)$ là vector chứa các biến cần tìm.
+- $f_i(x)$ là vế trái của phương trình thứ $i$.
 - Bình phương từng phương trình giúp các sai lệch âm và dương không triệt tiêu nhau.
 - Cộng tất cả bình phương để tạo thành một con số đánh giá toàn bộ nghiệm.
 
-**Mục tiêu của SLC là tìm vector \(x\) làm cho \(F(x)\) nhỏ nhất.**
+**Mục tiêu của SLC là tìm vector $x$ làm cho $F(x)$ nhỏ nhất.**
 
-Nếu tìm được \(F(x)=0\), tất cả phương trình đều được thỏa mãn chính xác. Trong tính toán máy tính, ta thường chấp nhận nghiệm gần đúng nếu \(F(x)\) nhỏ hơn một ngưỡng, ví dụ \(10^{-10}\).
+Nếu tìm được $F(x)=0$, tất cả phương trình đều được thỏa mãn chính xác. Trong tính toán máy tính, ta thường chấp nhận nghiệm gần đúng nếu $F(x)$ nhỏ hơn một ngưỡng, ví dụ $10^{-10}$.
 
 ### Ví dụ tính hàm mục tiêu
 
 Với hệ:
 
-\[
+$$
 \begin{cases}
 f_1(x_1,x_2)=x_1^2+x_2^2-1\\
 f_2(x_1,x_2)=x_1-x_2
 \end{cases}
-\]
+$$
 
 Hàm mục tiêu là:
 
-\[
+$$
 F(x_1,x_2)=
 (x_1^2+x_2^2-1)^2+(x_1-x_2)^2
-\]
+$$
 
-Thử một vector \(x=(1,0)\):
+Thử một vector $x=(1,0)$:
 
-\[
+$$
 F(1,0)=(1+0-1)^2+(1-0)^2=1
-\]
+$$
 
-Thử vector \(x=(0.7071,0.7071)\), giá trị \(F(x)\) sẽ gần bằng 0. Vector thứ hai là lời giải tốt hơn.
+Thử vector $x=(0.7071,0.7071)$, giá trị $F(x)$ sẽ gần bằng 0. Vector thứ hai là lời giải tốt hơn.
 
 Trong source code, việc tính toán này nằm trong `problems/base_problem.py` và các hàm hệ phương trình trong `problems/nonlinear_systems.py`.
 
@@ -169,16 +169,16 @@ SSP là lời giải tốt nhất trong toàn bộ giải đấu.
 
 Bài báo định nghĩa sức mạnh của một cầu thủ bằng nghịch đảo giá trị hàm mục tiêu:
 
-\[
+$$
 PP(i,j)=\frac{1}{cost(i,j)}
-\]
+$$
 
 Sức mạnh đội bóng là trung bình sức mạnh của tất cả cầu thủ trong đội:
 
-\[
+$$
 TP(i)=\frac{1}{nPlayer}
 \sum_{j=1}^{nPlayer}PP(i,j)
-\]
+$$
 
 Trong đó:
 
@@ -188,15 +188,15 @@ Trong đó:
 
 Như vậy, đội có sức mạnh lớn hơn sẽ có xác suất thắng cao hơn.
 
-Với hai đội \(i\) và \(k\):
+Với hai đội $i$ và $k$:
 
-\[
+$$
 P(i\ thắng)=\frac{TP(i)}{TP(i)+TP(k)}
-\]
+$$
 
-\[
+$$
 P(k\ thắng)=\frac{TP(k)}{TP(i)+TP(k)}
-\]
+$$
 
 Hai xác suất cộng lại bằng 1.
 
@@ -217,35 +217,35 @@ Nói cách khác, một lời giải tốt sẽ được điều chỉnh theo h�
 
 Bài báo đưa ra hai bước di chuyển:
 
-\[
+$$
 FP'=\mu_1FP+\tau_1(SSP-FP)+\tau_2(SP-FP)
-\]
+$$
 
 Nếu kết quả mới tốt hơn kết quả cũ thì giữ lại.
 
 Nếu không tốt hơn, thử bước di chuyển thứ hai:
 
-\[
+$$
 FP'=\mu_2FP+\tau_1(SSP-FP)+\tau_2(SP-FP)
-\]
+$$
 
 Nếu lần thứ hai vẫn không tốt hơn thì giữ nguyên lời giải cũ.
 
 Các hệ số ngẫu nhiên theo bài báo:
 
-\[
+$$
 \mu_1\sim U(\theta,\beta)
-\]
+$$
 
-\[
+$$
 \mu_2\sim U(0,\theta)
-\]
+$$
 
-\[
+$$
 \tau_1,\tau_2\sim U(0,2)
-\]
+$$
 
-Trong đó \(U(a,b)\) là phân phối đều trên khoảng từ \(a\) đến \(b\).
+Trong đó $U(a,b)$ là phân phối đều trên khoảng từ $a$ đến $b$.
 
 **Ví dụ trực quan:** Một cầu thủ có vị trí `[0.2, 0.3]`, SP ở `[0.5, 0.6]`, SSP ở `[0.8, 0.7]`. Cầu thủ sẽ thử điều chỉnh vị trí dựa trên hướng của SP và SSP.
 
@@ -257,37 +257,37 @@ Mục tiêu: giúp các lời giải của đội thắng tiến gần đến nh
 
 Trước tiên, tính trung bình vị trí của các cầu thủ chính:
 
-\[
+$$
 C(i)=\frac{1}{nFixed}\sum_j FP(i,j)
-\]
+$$
 
 Sau đó, cầu thủ dự bị yếu nhất thử di chuyển theo hai công thức:
 
 Lần thứ nhất:
 
-\[
+$$
 S'=C(i)+\chi_1(C(i)-S)
-\]
+$$
 
 Nếu tốt hơn thì chấp nhận.
 
 Nếu không, thử lần thứ hai:
 
-\[
+$$
 S'=C(i)+\chi_2(S-C(i))
-\]
+$$
 
 Nếu cả hai lần đều không tốt hơn, thuật toán thay cầu thủ dự bị đó bằng một lời giải ngẫu nhiên mới.
 
 Theo bài báo, hệ số được lấy ngẫu nhiên:
 
-\[
+$$
 \chi_1\sim U(0.9,1)
-\]
+$$
 
-\[
+$$
 \chi_2\sim U(0.4,0.6)
-\]
+$$
 
 Mục tiêu: tạo cơ hội cho các lời giải dự bị tiến gần đến chất lượng của nhóm chính.
 
@@ -305,17 +305,17 @@ Mutation giúp thuật toán khám phá những vùng khác trong không gian ng
 
 **Ý tưởng:** Huấn luyện viên đội thua thử kết hợp hai cầu thủ dự bị để tìm ra những lời giải mới.
 
-Chọn hai vector nghiệm \(S_j\) và \(S_k\), sau đó kết hợp:
+Chọn hai vector nghiệm $S_j$ và $S_k$, sau đó kết hợp:
 
-\[
+$$
 S_j^{new}=\alpha S_j+(1-\alpha)S_k
-\]
+$$
 
-\[
+$$
 S_k^{new}=\alpha S_k+(1-\alpha)S_j
-\]
+$$
 
-Trong đó mỗi thành phần của vector \(\alpha\) được lấy ngẫu nhiên từ đoạn [0,1].
+Trong đó mỗi thành phần của vector $\alpha$ được lấy ngẫu nhiên từ đoạn [0,1].
 
 Sau đó đánh giá các lời giải mới để xem chúng có tốt hơn không.
 
@@ -359,11 +359,11 @@ Các bước chính:
 
 ## 8. Một mùa giải có bao nhiêu trận?
 
-Nếu có \(M\) đội bóng và mỗi cặp đội gặp nhau một lần, tổng số trận là:
+Nếu có $M$ đội bóng và mỗi cặp đội gặp nhau một lần, tổng số trận là:
 
-\[
+$$
 TotalMatch=\frac{M(M-1)}{2}
-\]
+$$
 
 Ví dụ với 3 đội:
 
@@ -490,7 +490,7 @@ Thay `simple` bằng `paper_case2` hoặc `paper_case3` để thử các hệ ph
 Sau khi chạy, chương trình hiển thị:
 
 - Vector nghiệm tốt nhất tìm được.
-- Giá trị hàm mục tiêu \(F(x)\).
+- Giá trị hàm mục tiêu $F(x)$.
 - Vector residual (giá trị từng phương trình tại nghiệm tìm được).
 - Số mùa giải đã chạy.
 - Số lần gọi hàm mục tiêu.
@@ -526,14 +526,14 @@ Các thông số trong chương trình:
 | `n_fixed` | Số cầu thủ chính mỗi đội | 11 |
 | `n_substitutes` | Số cầu thủ dự bị mỗi đội | 11 |
 | `n_seasons` | Số mùa giải tối đa | 200 |
-| `beta` | Cận trên của khoảng lấy \(\mu_1\) | 1.0 |
-| `theta` | Ranh giới hai khoảng lấy \(\mu_1,\mu_2\) | 0.7 |
+| `beta` | Cận trên của khoảng lấy $\mu_1$ | 1.0 |
+| `theta` | Ranh giới hai khoảng lấy $\mu_1,\mu_2$ | 0.7 |
 | `chi1` | Hệ số provocation thứ nhất | 1.0 |
 | `chi2` | Hệ số provocation thứ hai | 0.5 |
-| `tolerance` | Ngưỡng dừng theo hàm mục tiêu | \(10^{-10}\) |
+| `tolerance` | Ngưỡng dừng theo hàm mục tiêu | $10^{-10}$ |
 | `seed` | Hạt giống sinh số ngẫu nhiên | 42 |
 
-Bài báo khuyến nghị \(\beta\) trong khoảng [1,2], \(\theta\) trong [0,1], \(\chi_1\) gần 1 và \(\chi_2\) gần 0.5. Các giá trị mặc định trong project là một cấu hình cụ thể để bắt đầu thử nghiệm, không phải cấu hình duy nhất.
+Bài báo khuyến nghị $\beta$ trong khoảng [1,2], $\theta$ trong [0,1], $\chi_1$ gần 1 và $\chi_2$ gần 0.5. Các giá trị mặc định trong project là một cấu hình cụ thể để bắt đầu thử nghiệm, không phải cấu hình duy nhất.
 
 ## 14. Những điểm cần biết về phiên bản triển khai
 
